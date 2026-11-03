@@ -240,11 +240,11 @@ bucket4j:
             - METHOD=POST,PUT
           bandwidths:
             - id: burst
-              capacity: 5
+              capacity: 8
               time: 1
               unit: minutes
             - id: sustained
-              capacity: 30
+              capacity: 50
               time: 1
               unit: hours
     # the mood, location and security lists: small, read-only, and loaded together every time the
