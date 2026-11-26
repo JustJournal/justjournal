@@ -110,8 +110,14 @@ public class MailSender {
     props.put("mail.smtp.host", set.getMailHost());
     props.put("mail.smtp.user", set.getMailUser());
     props.put("mail.smtp.auth", "true");
+    // submission port with mandatory STARTTLS; never fall back to plaintext
+    props.put("mail.smtp.starttls.enable", "true");
+    props.put("mail.smtp.starttls.required", "true");
+    props.put("mail.smtp.auth.mechanisms", "PLAIN LOGIN");
+    props.put("mail.smtp.ssl.checkserveridentity", "true");
 
-    props.put("mail.smtp.port", set.getMailPort());
+    // Jakarta Mail only reads String property values; an Integer is silently ignored (port 25)
+    props.put("mail.smtp.port", String.valueOf(set.getMailPort()));
     log.trace("MailSender: {}@{}:{}", set.getMailUser(), set.getMailHost(), set.getMailPort());
     return Session.getInstance(props, new ForcedAuthenticator(set));
   }
